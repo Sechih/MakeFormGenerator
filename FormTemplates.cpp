@@ -17,13 +17,13 @@ const char Name1Form_ui_hpp[] = R"(///@{ Name1Form_ui.hpp
 #include "UIFont.hpp"
 #include "UIForm.hpp"
 
-class Name1FormMenu_Elements
+class Name1Form_Elements
 {
 	  public:
-		using This = Name1FormMenu_Elements;
+        using This = Name1Form_Elements;
 		using ClickHandler = UIButton::ClickHandler;
 		/// \brief Конструктор заполняет элементы формы.
-		Name1FormMenu_Elements() //
+        Name1Form_Elements() //
 		    : form("Name2", 0, 0, 480, 320),
 		      // ----- НИЖНИЙ РЯД КНОПОК (4 шт.) -----
 		      btn{
@@ -34,7 +34,7 @@ class Name1FormMenu_Elements
 		      },
 		      textBoxes{
 		              _UITextStaticBox(15, 20, 230, 25, Fabricat_20pt, texts[0], Colors565::Gray), //
-		      },
+              }
 		{
 				// --- Стиль формы ---
 				form.SetFormStyle(&formStyle);
@@ -49,6 +49,9 @@ class Name1FormMenu_Elements
 						btn[i].AddStyle(tmp[i]);
 						form.AddElement(&btn[i]); ///< добавляем кнопки на форму
 				}
+
+                for (auto& tb : textBoxes)
+                        form.AddElement(&tb); ///< добавляем текст на форму
 		}
 
 		/// \brief Вернуть форму с добавленными элементами.
@@ -78,7 +81,7 @@ const char Name1FormMenu_cpp[] = R"(///@{ Name1FormMenu.cpp
 #include "MainMenu.hpp"
 #include "Name1FormMenu.hpp"
 
-void Name1FormMenu_Elements::OnButtonEvent(uint8_t buttonIndex, Button::Advanced::Event eventType)
+void Name1Form_Menu::OnButtonEvent(uint8_t buttonIndex, Button::Advanced::Event eventType)
 {
 		// Получаем активную форму
 		UIForm* activeForm = uiManager.GetActiveForm();
@@ -155,12 +158,12 @@ void Name1FormMenu_Elements::OnButtonEvent(uint8_t buttonIndex, Button::Advanced
 		}
 }
 
-void Name1FormMenu_Elements::OnEnter()
+void Name1Form_Menu::OnEnter()
 {
 		uiManager.SetActiveForm("Name2");
 }
 
-Name1FormMenu_Elements name1FormMenu_Elements;
+Name1Form_Menu name1Form_Menu;
 ///@}
 
 )";
@@ -175,14 +178,14 @@ const char Name1FormMenu_hpp[] = R"(///@{ Name1FormMenu.hpp
 extern UIManager uiManager;
 extern MenuManager menuManager;
 
-class Name1FormMenu_Elements : public BaseMenu
+class Name1Form_Menu : public BaseMenu
 {
 	  public:
 		void OnButtonEvent(uint8_t buttonIndex, Button::Advanced::Event eventType) override;
 		void OnEnter() override;
 };
 
-extern Name1FormMenu_Elements name1FormMenu_Elements;
+extern Name1Form_Menu name1Form_Menu;
 
 )";
 
